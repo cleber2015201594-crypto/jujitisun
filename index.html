@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Jiujitsu — Academia em Livramento de Nossa Senhora, BA</title>
+<meta name="description" content="About Jiujitsu — turmas Kids, Adultos, Feminino, Fundamentos, Competição e programa de inclusão em Livramento de Nossa Senhora, BA. Agende sua aula experimental pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0c0c;
+    --ink-2:#141414;
+    --paper:#f1ede4;
+    --red:#b0272c;
+    --grey:#8a8580;
+    --line: rgba(241,237,228,0.16);
+    --gold:#c9a34a;
+    --belt-white:#f1ede4;
+    --belt-blue:#2c4fa3;
+    --belt-purple:#5c3a7a;
+    --belt-brown:#5a3a26;
+    --belt-black:#0c0c0c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Archivo',sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  /* stripe divider — belt-graduation motif, used at every section break */
+  .stripes{display:flex;height:10px;width:100%;}
+  .stripes span{flex:1;}
+  .stripes .b{background:var(--ink);}
+  .stripes .w{background:var(--paper);}
+  .stripes .r{background:var(--red);}
+
+  /* BELT PROGRESS BAR — signature element: scroll position = graduação de faixa */
+  .belt-bar{position:fixed;top:74px;left:0;right:0;height:4px;z-index:49;display:flex;background:rgba(255,255,255,0.06);}
+  .belt-bar span{flex:1;transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out;}
+  .belt-bar .seg-white{background:var(--belt-white);}
+  .belt-bar .seg-blue{background:var(--belt-blue);}
+  .belt-bar .seg-purple{background:var(--belt-purple);}
+  .belt-bar .seg-brown{background:var(--belt-brown);}
+  .belt-bar .seg-black{background:var(--gold);}
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(12,12,12,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;font-size:19px;letter-spacing:0.03em;}
+  .logo img{height:36px;width:auto;border-radius:4px;display:block;}
+  .navlinks{display:flex;gap:30px;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;}
+  .navlinks a{opacity:0.75;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--red);color:var(--paper);padding:11px 20px;font-size:12px;
+    text-transform:uppercase;letter-spacing:0.08em;font-weight:700;white-space:nowrap;
+  }
+  .burger{display:none;font-size:26px;background:none;border:none;color:var(--paper);cursor:pointer;}
+  .mobile-menu{display:none;position:fixed;top:74px;left:0;right:0;bottom:0;background:var(--ink);z-index:48;padding:36px 28px;flex-direction:column;gap:26px;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-family:'Anton',sans-serif;font-size:22px;text-transform:uppercase;}
+  .mobile-menu .btn{width:fit-content;}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding-top:74px;
+    background:
+      radial-gradient(ellipse at 78% 30%, rgba(176,39,44,0.22), transparent 55%),
+      linear-gradient(180deg, #111111 0%, #0c0c0c 60%);
+    overflow:hidden;
+  }
+  .hero-inner{position:relative;z-index:2;padding:60px 0 90px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:26px;height:2px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(42px,7.4vw,96px);line-height:1.12;max-width:900px;
+    opacity:0;animation:riseIn .9s .1s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .hero h1 span{color:var(--red);display:inline-block;margin-top:0.06em;}
+  .hero p.lede{
+    max-width:540px;margin-top:26px;font-size:17px;line-height:1.6;color:#cfcac0;
+    opacity:0;animation:riseIn .9s .3s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .hero p.lede b{color:var(--paper);font-weight:700;}
+  .hero-values{
+    margin-top:16px;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:700;
+    opacity:0;animation:riseIn .9s .38s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes riseIn{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+  .hero-ctas{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;
+    opacity:0;animation:riseIn .9s .45s cubic-bezier(.2,.8,.2,1) forwards;}
+  .btn{
+    padding:16px 30px;font-size:13px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;
+    border:1px solid var(--paper);transition:all .25s;display:inline-block;
+  }
+  .btn-solid{background:var(--paper);color:var(--ink);}
+  .btn-solid:hover{background:var(--red);border-color:var(--red);color:var(--paper);}
+  .btn-ghost{border-color:rgba(241,237,228,0.35);}
+  .btn-ghost:hover{border-color:var(--paper);}
+  .hero-stats{display:flex;gap:44px;margin-top:64px;flex-wrap:wrap;
+    opacity:0;animation:riseIn .9s .6s cubic-bezier(.2,.8,.2,1) forwards;}
+  .hero-stats div{border-left:2px solid var(--red);padding-left:14px;}
+  .hero-stats b{display:block;font-family:'Anton',sans-serif;font-size:28px;}
+  .hero-stats small{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey);}
+
+  /* SECTION generic */
+  section{padding:100px 0;}
+  .sec-head{max-width:640px;margin-bottom:56px;}
+  .sec-eyebrow{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:14px;}
+  .sec-head h2{font-size:clamp(32px,4.4vw,52px);line-height:1.02;}
+  .sec-head p{margin-top:18px;color:#cfcac0;font-size:16px;line-height:1.6;}
+
+  /* SOBRE */
+  .sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .sobre-media{position:relative;}
+  .sobre-media img{width:100%;filter:grayscale(15%);}
+  .sobre-media .tag{
+    position:absolute;bottom:-18px;left:-18px;background:var(--red);color:var(--paper);
+    padding:14px 20px;font-family:'Anton',sans-serif;font-size:14px;letter-spacing:0.02em;
+  }
+  .sobre-text p{color:#cfcac0;font-size:16px;line-height:1.75;margin-bottom:18px;}
+  .sobre-text .assinatura{margin-top:28px;font-family:'Anton',sans-serif;font-size:15px;color:var(--gold);}
+
+  /* TURMAS — belt-stripe cards, each with its own WhatsApp CTA */
+  .programas{background:#111111;}
+  .prog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .prog-card{background:#0c0c0c;padding:34px 28px;position:relative;transition:background .25s;display:flex;flex-direction:column;}
+  .prog-card:hover{background:#151515;}
+  .prog-belt{display:flex;height:6px;width:52px;margin-bottom:24px;}
+  .prog-belt span{flex:1;}
+  .prog-card h3{font-size:20px;margin-bottom:12px;}
+  .prog-card p{color:#b7b2a8;font-size:14px;line-height:1.6;margin-bottom:18px;flex:1;}
+  .prog-meta{display:flex;justify-content:space-between;font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--grey);border-top:1px solid var(--line);padding-top:14px;margin-bottom:18px;}
+  .prog-link{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);display:inline-flex;align-items:center;gap:6px;}
+  .prog-link:hover{color:var(--paper);}
+
+  /* EQUIPE — fotos reais dos instrutores */
+  .equipe{background:#111111;}
+  .equipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .equipe-photo{overflow:hidden;}
+  .equipe-photo img{width:100%;height:440px;object-fit:cover;object-position:top center;filter:grayscale(10%);transition:filter .3s;}
+  .equipe-photo:hover img{filter:grayscale(0%);}
+
+  /* INCLUSAO — puzzle motif, based on real patch */
+  .inclusao{
+    position:relative;background:linear-gradient(180deg,#0c0c0c,#141414);
+  }
+  .inclusao-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;}
+  .puzzle-row{display:flex;gap:10px;margin-bottom:28px;}
+  .puzzle-row span{width:22px;height:22px;display:inline-block;border-radius:4px;}
+  .p1{background:#c0272d;}.p2{background:#2c4fa3;}.p3{background:#3f7d3a;}.p4{background:#e0b83c;}
+  .inclusao-text h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin-bottom:20px;}
+  .inclusao-text p{color:#cfcac0;font-size:16px;line-height:1.75;max-width:520px;margin-bottom:24px;}
+  .inclusao-media{position:relative;}
+  .inclusao-media img{width:100%;}
+  .inclusao-media .frame{
+    position:absolute;inset:-14px;border:1.5px solid var(--gold);pointer-events:none;
+  }
+
+  /* OFERTA — planos, sem valores inventados */
+  .oferta{background:#111111;}
+  .oferta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .plano-card{border:1px solid var(--line);padding:36px 30px;display:flex;flex-direction:column;position:relative;background:#0c0c0c;}
+  .plano-card.destaque{border-color:var(--gold);}
+  .plano-flag{position:absolute;top:-13px;left:30px;background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:6px 14px;}
+  .plano-eyebrow{font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey);font-weight:700;margin-bottom:10px;}
+  .plano-card h3{font-size:26px;margin-bottom:16px;}
+  .plano-card ul{list-style:none;margin-bottom:26px;flex:1;}
+  .plano-card li{color:#cfcac0;font-size:14.5px;line-height:1.7;padding-left:20px;position:relative;margin-bottom:8px;}
+  .plano-card li::before{content:'—';position:absolute;left:0;color:var(--red);}
+  .plano-valor{font-size:13px;color:var(--grey);margin-bottom:18px;text-transform:uppercase;letter-spacing:0.04em;}
+  .oferta-note{margin-top:34px;text-align:center;color:var(--grey);font-size:13.5px;}
+
+  /* PROVA SOCIAL — apenas dados reais e verificáveis */
+  .social{background:#0c0c0c;}
+  .social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .social-card{background:#111111;padding:44px 32px;text-align:center;}
+  .social-card b{display:block;font-family:'Anton',sans-serif;font-size:40px;color:var(--gold);margin-bottom:10px;}
+  .social-card span{display:block;font-size:13px;color:#cfcac0;line-height:1.5;margin-bottom:16px;}
+  .social-card a{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--paper);border-bottom:1px solid var(--red);padding-bottom:2px;}
+
+  /* HORARIOS */
+  .horarios{background:#0c0c0c;}
+  .hor-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+  table.hortable{width:100%;border-collapse:collapse;font-size:15px;}
+  table.hortable td{padding:15px 4px;border-bottom:1px solid var(--line);}
+  table.hortable td:first-child{font-family:'Anton',sans-serif;font-size:14px;letter-spacing:0.04em;color:var(--paper);}
+  table.hortable td:last-child{text-align:right;color:#cfcac0;}
+  .hor-note{margin-top:26px;padding:20px 22px;border-left:2px solid var(--red);background:rgba(176,39,44,0.06);font-size:14px;color:#cfcac0;line-height:1.6;}
+  .contato-card{background:#141414;border:1px solid var(--line);padding:40px;}
+  .contato-card h3{font-size:22px;margin-bottom:24px;}
+  .contato-line{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .contato-line span:first-child{color:var(--grey);text-transform:uppercase;letter-spacing:0.06em;font-size:11.5px;white-space:nowrap;}
+  .contato-line span:last-child{text-align:right;}
+  .contato-card .btn{width:100%;text-align:center;margin-top:26px;}
+  .contato-card .btn-ghost{margin-top:14px;}
+
+  /* LOCALIZACAO */
+  .local{padding:0;}
+  .local-inner{display:grid;grid-template-columns:1fr 1fr;}
+  .local-text{padding:100px 60px;background:#111111;display:flex;flex-direction:column;justify-content:center;}
+  .local-text h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:20px;}
+  .local-text p{color:#cfcac0;font-size:15.5px;line-height:1.7;margin-bottom:8px;}
+  .mapwrap{position:relative;min-height:420px;}
+  .mapwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(35%) contrast(1.05);}
+
+  /* FOOTER */
+  footer{background:#0a0a0a;padding:60px 0 30px;}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line);}
+  .foot-links{display:flex;gap:60px;flex-wrap:wrap;}
+  .foot-col h4{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey);margin-bottom:14px;}
+  .foot-col a{display:block;font-size:14px;margin-bottom:10px;color:#cfcac0;}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:24px;font-size:12px;color:var(--grey);flex-wrap:wrap;gap:10px;}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{
+    position:fixed;bottom:26px;right:26px;z-index:60;background:#25D366;color:#0c0c0c;
+    width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:26px;
+  }
+
+  @media(max-width:920px){
+    .navlinks,.nav-cta{display:none;}
+    .burger{display:block;}
+    .sobre-grid,.inclusao-grid,.hor-wrap,.local-inner,.equipe-grid{grid-template-columns:1fr;}
+    .prog-grid{grid-template-columns:repeat(2,1fr);}
+    .equipe-photo img{height:360px;}
+    .oferta-grid,.social-grid{grid-template-columns:1fr;}
+    .local-text{padding:60px 28px;}
+    .foot-links{gap:32px;}
+    .belt-bar{top:74px;}
+  }
+  @media(max-width:520px){
+    .prog-grid{grid-template-columns:1fr;}
+    .contato-card{padding:28px 24px;}
+    .contato-line{flex-direction:column;gap:2px;}
+    .contato-line span:last-child{text-align:left;}
+    section{padding:72px 0;}
+    .hero-stats{gap:28px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero h1,.hero p.lede,.hero-values,.hero-ctas,.hero-stats{animation:none;opacity:1;}
+    .belt-bar span{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><img src="images/logo.png" alt="About Jiujitsu"></div>
+    <div class="navlinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#turmas">Turmas</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#inclusao">Inclusão</a>
+      <a href="#oferta">Planos</a>
+      <a href="#horarios">Horários</a>
+      <a href="#local">Localização</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20na%20About%20Jiujitsu." target="_blank" rel="noopener">Aula experimental</a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" id="burgerBtn">☰</button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre">Sobre</a>
+  <a href="#turmas">Turmas</a>
+  <a href="#equipe">Equipe</a>
+  <a href="#inclusao">Inclusão</a>
+  <a href="#oferta">Planos</a>
+  <a href="#horarios">Horários</a>
+  <a href="#local">Localização</a>
+  <a class="btn btn-solid" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20na%20About%20Jiujitsu." target="_blank" rel="noopener">Aula experimental</a>
+</div>
+
+<div class="belt-bar" id="beltBar" aria-hidden="true">
+  <span class="seg-white"></span>
+  <span class="seg-blue"></span>
+  <span class="seg-purple"></span>
+  <span class="seg-brown"></span>
+  <span class="seg-black"></span>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Livramento de Nossa Senhora — Bahia</div>
+    <h1>Suba de <span>faixa.</span><br>Suba de <span>nível.</span></h1>
+    <p class="lede">"Onde a fraqueza fica na porta e a evolução entra." A About Jiujitsu forma atletas e pessoas melhores dentro e fora do tatame, com turmas para <b>Kids, Adultos e Feminino</b> — tudo sob a mesma faixa preta.</p>
+    <div class="hero-values">Foco &nbsp;•&nbsp; Respeito &nbsp;•&nbsp; Força &nbsp;•&nbsp; Técnica</div>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20na%20About%20Jiujitsu." class="btn btn-solid" target="_blank" rel="noopener">Agendar aula experimental</a>
+      <a href="#turmas" class="btn btn-ghost">Ver turmas</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>05h–21h</b><small>Segunda a sexta</small></div>
+      <div><b>5,0 ★</b><small>Avaliação no Google</small></div>
+      <div><b>Kids · Adultos · Feminino</b><small>Turmas por idade e nível</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="stripes"><span class="b"></span><span class="w"></span><span class="r"></span><span class="b"></span></div>
+
+<section id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="sobre-media">
+      <img src="images/gi-preto.png" alt="Kimono preto oficial About Jiujitsu">
+      <div class="tag">FAIXA A FAIXA</div>
+    </div>
+    <div class="sobre-text">
+      <div class="sec-eyebrow">A academia</div>
+      <h2 style="font-size:clamp(28px,3.6vw,42px);margin-bottom:22px;">Jiu-jitsu de verdade, do jeito que sempre foi: técnica, disciplina e comunidade.</h2>
+      <p>A About Jiujitsu nasceu em Livramento de Nossa Senhora com um propósito direto: ensinar jiu-jitsu com seriedade técnica e acolher cada aluno como parte da família do tatame — do iniciante que nunca deu um rolamento ao competidor que mira o pódio.</p>
+      <p>Aqui, cada faixa é conquistada, cada kimono leva um nome, e cada aluno tem um caminho de evolução acompanhado de perto pela equipe de instrutores.</p>
+      <div class="assinatura">— Equipe About Jiujitsu</div>
+    </div>
+  </div>
+</section>
+
+<section id="turmas" class="programas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Turmas</div>
+      <h2>Um caminho para cada faixa etária</h2>
+      <p>Estrutura de ensino organizada por idade, gênero e objetivo, para que cada aluno evolua no ritmo certo.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="prog-grid">
+      <div class="prog-card" id="turma-kids">
+        <div class="prog-belt"><span style="background:#c0272d"></span><span style="background:#f1ede4"></span><span style="background:#c0272d"></span></div>
+        <h3>Kids</h3>
+        <p>Iniciação ao jiu-jitsu com foco em disciplina, respeito e coordenação motora, em turmas divididas por faixa etária.</p>
+        <div class="prog-meta"><span>4 a 12 anos</span><span>3x/semana</span></div>
+        <a class="prog-link" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20turma%20Kids." target="_blank" rel="noopener">Falar sobre a turma Kids →</a>
+      </div>
+      <div class="prog-card" id="turma-feminino">
+        <div class="prog-belt"><span style="background:var(--gold)"></span><span style="background:#f1ede4"></span><span style="background:var(--gold)"></span></div>
+        <h3>Feminino</h3>
+        <p>Turma exclusiva para mulheres, em ambiente acolhedor, com foco em autoconfiança, autodefesa e técnica desde o zero.</p>
+        <div class="prog-meta"><span>Todas as idades</span><span>Turma exclusiva</span></div>
+        <a class="prog-link" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20turma%20Feminino." target="_blank" rel="noopener">Falar sobre a turma Feminino →</a>
+      </div>
+      <div class="prog-card" id="turma-fundamentos">
+        <div class="prog-belt"><span style="background:#1e1e1e;border:1px solid #444"></span><span style="background:#f1ede4"></span><span style="background:#1e1e1e;border:1px solid #444"></span></div>
+        <h3>Adulto — Fundamentos</h3>
+        <p>Base técnica sólida para quem está começando: quedas, passagens, raspagens e finalizações do zero.</p>
+        <div class="prog-meta"><span>Iniciantes</span><span>Todos os dias</span></div>
+        <a class="prog-link" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20turma%20de%20Fundamentos." target="_blank" rel="noopener">Falar sobre Fundamentos →</a>
+      </div>
+      <div class="prog-card" id="turma-competicao">
+        <div class="prog-belt"><span style="background:var(--gold)"></span><span style="background:#f1ede4"></span><span style="background:var(--gold)"></span></div>
+        <h3>Competição</h3>
+        <p>Treino avançado de alta intensidade para faixas azuis em diante com foco em campeonatos.</p>
+        <div class="prog-meta"><span>Avançado</span><span>Sob avaliação</span></div>
+        <a class="prog-link" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20turma%20de%20Competi%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar sobre Competição →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripes"><span class="r"></span><span class="b"></span><span class="w"></span><span class="b"></span></div>
+
+<section id="equipe" class="equipe">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Equipe</div>
+      <h2>Quem conduz sua evolução no tatame</h2>
+      <p>Instrutores presentes em cada aula, acompanhando de perto a técnica e o progresso de cada aluno.</p>
+    </div>
+    <div class="equipe-grid">
+      <div class="equipe-photo"><img src="images/equipe-1.png" alt="Instrutor da About Jiujitsu com o kimono oficial da equipe"></div>
+      <div class="equipe-photo"><img src="images/equipe-2.png" alt="Instrutor da About Jiujitsu durante o treino na academia"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stripes"><span class="b"></span><span class="w"></span><span class="r"></span><span class="b"></span></div>
+
+<section id="inclusao" class="inclusao">
+  <div class="wrap inclusao-grid">
+    <div class="inclusao-media">
+      <div class="frame"></div>
+      <img src="images/gi-puzzle.png" alt="Kimono do programa de inclusão About Jiujitsu">
+    </div>
+    <div class="inclusao-text">
+      <div class="puzzle-row">
+        <span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span>
+      </div>
+      <div class="sec-eyebrow">Programa de inclusão</div>
+      <h2>Cada peça no seu lugar, cada aluno no seu tatame</h2>
+      <p>Nosso programa de inclusão adapta o ensino do jiu-jitsu para crianças e jovens autistas e com deficiência, com atenção individualizada e ritmo respeitado. Aqui, o tatame é espaço de pertencimento antes de ser espaço de técnica.</p>
+      <a class="btn btn-ghost" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20programa%20de%20inclus%C3%A3o." target="_blank" rel="noopener">Falar sobre o programa de inclusão</a>
+    </div>
+  </div>
+</section>
+
+<div class="stripes"><span class="b"></span><span class="w"></span><span class="r"></span><span class="b"></span></div>
+
+<section id="oferta" class="oferta">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Planos</div>
+      <h2>Escolha o ritmo da sua evolução</h2>
+      <p>Da experiência pontual ao compromisso de longo prazo — valores e condições de pagamento sob consulta direta com a equipe.</p>
+    </div>
+    <div class="oferta-grid">
+      <div class="plano-card">
+        <div class="plano-eyebrow">Experimente</div>
+        <h3>Sessão Avulsa</h3>
+        <ul>
+          <li>Ideal para quem quer conhecer a metodologia antes de assinar um plano</li>
+          <li>Acesso a uma aula na turma mais adequada ao seu nível</li>
+          <li>Acompanhamento próximo da equipe de instrutores</li>
+        </ul>
+        <div class="plano-valor">Valor sob consulta</div>
+        <a class="btn btn-ghost" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%20Sess%C3%A3o%20Avulsa." target="_blank" rel="noopener">Consultar no WhatsApp</a>
+      </div>
+      <div class="plano-card destaque">
+        <div class="plano-flag">Mais escolhido</div>
+        <div class="plano-eyebrow">Compromisso</div>
+        <h3>Plano 90 Dias</h3>
+        <ul>
+          <li>Trimestre de treino contínuo para consolidar base técnica</li>
+          <li>Frequência livre nas turmas do seu nível</li>
+          <li>Acompanhamento de evolução a cada ciclo</li>
+        </ul>
+        <div class="plano-valor">Valor sob consulta</div>
+        <a class="btn btn-solid" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20do%20Plano%2090%20Dias." target="_blank" rel="noopener">Consultar no WhatsApp</a>
+      </div>
+      <div class="plano-card">
+        <div class="plano-eyebrow">Evolução completa</div>
+        <h3>Plano 180 Dias</h3>
+        <ul>
+          <li>Semestre de treino para quem já decidiu levar o jiu-jitsu a sério</li>
+          <li>Melhor custo-benefício por mês de treino</li>
+          <li>Prioridade em avaliações para turma de competição</li>
+        </ul>
+        <div class="plano-valor">Valor sob consulta</div>
+        <a class="btn btn-ghost" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20do%20Plano%20180%20Dias." target="_blank" rel="noopener">Consultar no WhatsApp</a>
+      </div>
+    </div>
+    <p class="oferta-note">Sem taxas escondidas. Fale com a equipe e monte o plano ideal para o seu objetivo.</p>
+  </div>
+</section>
+
+<section class="social">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Prova social</div>
+      <h2>Quem treina, recomenda</h2>
+    </div>
+    <div class="social-grid">
+      <div class="social-card">
+        <b>5,0 ★</b>
+        <span>Avaliação da About Jiujitsu no Google Maps</span>
+        <a href="https://maps.app.goo.gl/tHdQEiM9LC8nAXMUA" target="_blank" rel="noopener">Ver avaliações no Google →</a>
+      </div>
+      <div class="social-card">
+        <b>1.100+</b>
+        <span>Seguidores acompanhando o dia a dia da academia no Instagram</span>
+        <a href="https://instagram.com/about.jiujitsu" target="_blank" rel="noopener">Ver Instagram →</a>
+      </div>
+      <div class="social-card">
+        <b>100%</b>
+        <span>Ambiente familiar, com turmas para todas as idades e níveis</span>
+        <a href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20conhecer%20a%20About%20Jiujitsu." target="_blank" rel="noopener">Fale com a equipe →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="horarios" class="horarios">
+  <div class="wrap hor-wrap">
+    <div>
+      <div class="sec-eyebrow">Funcionamento</div>
+      <h2 style="font-size:clamp(28px,3.6vw,42px);margin-bottom:24px;">Horários</h2>
+      <table class="hortable">
+        <tr><td>Segunda a sexta</td><td>05:00 — 21:00</td></tr>
+        <tr><td>Sábado</td><td>08:00 — 11:00</td></tr>
+        <tr><td>Domingo</td><td>Fechado</td></tr>
+      </table>
+      <div class="hor-note">Turmas específicas por faixa etária, gênero e nível dentro desse período. Fale com a equipe para saber o horário exato da sua turma.</div>
+    </div>
+    <div class="contato-card">
+      <h3>Fale com a gente</h3>
+      <div class="contato-line"><span>Endereço</span><span>Av. Pres. Vargas, 890 — Centro</span></div>
+      <div class="contato-line"><span>Cidade</span><span>Livramento de N. Sra. — BA</span></div>
+      <div class="contato-line"><span>Telefone</span><span>(77) 98112-5138</span></div>
+      <div class="contato-line"><span>Instagram</span><span>@about.jiujitsu</span></div>
+      <a class="btn btn-solid" href="https://wa.me/5577981125138?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta%20na%20About%20Jiujitsu." target="_blank" rel="noopener">Agendar consulta</a>
+      <a class="btn btn-ghost" href="https://wa.me/5577981125138" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="local" class="local">
+  <div class="local-inner">
+    <div class="local-text">
+      <div class="sec-eyebrow">Como chegar</div>
+      <h2>Estamos no coração do Centro</h2>
+      <p>Av. Pres. Vargas, 890–948 — Centro</p>
+      <p>Livramento de Nossa Senhora — BA, 46140-000</p>
+      <a class="btn btn-ghost" style="margin-top:26px;width:fit-content;" href="https://maps.app.goo.gl/tHdQEiM9LC8nAXMUA" target="_blank" rel="noopener">Abrir no Google Maps</a>
+    </div>
+    <div class="mapwrap">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=About+Jiujitsu,Av.+Pres.+Vargas,890,Livramento+de+Nossa+Senhora,BA&output=embed" title="Mapa de localização da About Jiujitsu"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="images/logo.png" alt="About Jiujitsu" style="height:34px;width:auto;border-radius:4px;">
+        <p style="color:var(--grey);font-size:13px;margin-top:14px;max-width:260px;">Academia de jiu-jitsu em Livramento de Nossa Senhora — BA.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Academia</h4>
+          <a href="#sobre">Sobre</a>
+          <a href="#turmas">Turmas</a>
+          <a href="#equipe">Equipe</a>
+          <a href="#inclusao">Inclusão</a>
+          <a href="#oferta">Planos</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contato</h4>
+          <a href="tel:+5577981125138">(77) 98112-5138</a>
+          <a href="https://instagram.com/about.jiujitsu" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://maps.app.goo.gl/tHdQEiM9LC8nAXMUA" target="_blank" rel="noopener">Ver no mapa</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 About Jiujitsu. Todos os direitos reservados.</span>
+      <span>Livramento de Nossa Senhora — Bahia</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5577981125138" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">☏</a>
+
+<script>
+  var burger = document.getElementById('burgerBtn');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var segs = document.querySelectorAll('#beltBar span');
+  function updateBelt(){
+    var doc = document.documentElement;
+    var scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight);
+    var pct = Math.max(0, Math.min(1, scrolled)) * segs.length;
+    segs.forEach(function(seg, i){
+      var fill = Math.max(0, Math.min(1, pct - i));
+      seg.style.transform = 'scaleX(' + fill + ')';
+    });
+  }
+  document.addEventListener('scroll', updateBelt, {passive:true});
+  window.addEventListener('resize', updateBelt);
+  updateBelt();
+</script>
+
+</body>
+</html>
